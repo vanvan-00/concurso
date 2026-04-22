@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador INSS — Banca Cebraspe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TELA DE BOAS-VINDAS -->
+  <div id="screen-welcome" class="screen active">
+    <div class="welcome-bg"></div>
+    <div class="welcome-content">
+      <div class="brand-badge">CEBRASPE · INSS 2025</div>
+      <h1 class="welcome-title">Simulador<br /><span>Oficial INSS</span></h1>
+      <p class="welcome-sub">50 questões inéditas · Certo ou Errado · Comentário do Professor</p>
+
+      <div class="subject-chips" id="subject-chips">
+        <!-- gerado via JS -->
+      </div>
+
+      <div class="scoring-toggle">
+        <span>Modo de Pontuação</span>
+        <div class="toggle-group" id="scoring-mode">
+          <button class="tog-btn active" data-mode="simple">Simples</button>
+          <button class="tog-btn" data-mode="cebraspe">Cebraspe (-1)</button>
+        </div>
+      </div>
+
+      <button class="btn-start" id="btn-start">
+        <span>Iniciar Simulado</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- TELA DE QUESTÃO -->
+  <div id="screen-quiz" class="screen">
+    <!-- Header fixo -->
+    <header class="quiz-header">
+      <div class="header-left">
+        <div class="subject-tag" id="q-subject-tag">Previdenciário</div>
+      </div>
+      <div class="header-center">
+        <span id="q-counter">1 / 50</span>
+      </div>
+      <div class="header-right">
+        <button class="btn-night" id="btn-night" title="Modo Noturno">
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra de progresso -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-bar"></div>
+    </div>
+
+    <!-- Placar -->
+    <div class="score-strip">
+      <div class="score-item correct"><span id="sc-correct">0</span> certas</div>
+      <div class="score-item wrong"><span id="sc-wrong">0</span> erradas</div>
+      <div class="score-item score"><span id="sc-score">0</span> pontos</div>
+    </div>
+
+    <!-- Card da questão -->
+    <main class="quiz-main">
+      <div class="question-card" id="question-card">
+        <div class="q-number" id="q-number">Questão 01</div>
+        <p class="q-text" id="q-text">Texto da questão aparecerá aqui.</p>
+
+        <!-- Botões de resposta -->
+        <div class="answer-btns" id="answer-btns">
+          <button class="btn-answer btn-certo" id="btn-certo" data-answer="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            CERTO
+          </button>
+          <button class="btn-answer btn-errado" id="btn-errado" data-answer="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            ERRADO
+          </button>
+        </div>
+
+        <!-- Feedback -->
+        <div class="feedback-box" id="feedback-box" style="display:none">
+          <div class="feedback-header" id="feedback-header">
+            <span class="feedback-icon" id="feedback-icon"></span>
+            <span class="feedback-verdict" id="feedback-verdict"></span>
+          </div>
+          <div class="feedback-comment" id="feedback-comment"></div>
+          <button class="btn-next" id="btn-next">
+            Próxima Questão
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- TELA DE RESULTADO -->
+  <div id="screen-result" class="screen">
+    <div class="result-wrap">
+      <div class="result-header">
+        <div class="result-badge" id="result-badge">🏆</div>
+        <h2 id="result-title">Simulado Concluído!</h2>
+        <p id="result-subtitle"></p>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat-card green"><div class="stat-num" id="res-correct">0</div><div class="stat-label">Certas</div></div>
+        <div class="stat-card red"><div class="stat-num" id="res-wrong">0</div><div class="stat-label">Erradas</div></div>
+        <div class="stat-card blue"><div class="stat-num" id="res-skipped">0</div><div class="stat-label">Pontos</div></div>
+        <div class="stat-card purple"><div class="stat-num" id="res-pct">0%</div><div class="stat-label">Aproveit.</div></div>
+      </div>
+
+      <h3 class="chart-title">Desempenho por Matéria</h3>
+      <div class="chart-container" id="chart-container">
+        <!-- gerado via JS -->
+      </div>
+
+      <button class="btn-restart" id="btn-restart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+        Reiniciar Simulado
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
